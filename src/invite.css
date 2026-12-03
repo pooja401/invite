@@ -9,7 +9,9 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family
 button,a{font-family:inherit}
 
 .flip{position:fixed;inset:0}
-.scroller{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.scroller{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;scroll-snap-type:y mandatory;overscroll-behavior:contain}
+.track{position:relative}
+.snap{position:absolute;left:0;width:1px;height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
 .scroller::-webkit-scrollbar{display:none}
 
 /* sticky stacked pages */
