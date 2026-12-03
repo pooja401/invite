@@ -2,32 +2,71 @@ import React, { useState, useEffect, useRef } from "react";
 import "./invite.css";
 // ---- Edit these details ----
 const COUPLE = { a: "Xyz", b: "Abc" };
-const EVENT = {
-  date: "Saturday, 14 February 2027",
-  schedule: [
-    { time: "10:00 AM", name: "Haldi" },
-    { time: "5:00 PM", name: "Wedding ceremony" },
-    { time: "8:00 PM", name: "Dinner and celebration" },
-  ],
-  venue: "Rose Garden Palace",
-  address: "12 Palace Road, Your City, 000000",
-  mapsQuery: "Rose Garden Palace, Your City",
-  notes: [
-    "Parking is available at the main gate.",
-    "The venue is 20 minutes from the central railway station.",
-    "Please arrive 15 minutes before the ceremony.",
-  ],
-};
 const FLIP_SECONDS = 5;
 const IMAGES = [1, 2, 3, 4, 5].map((n) => `${import.meta.env.BASE_URL}images/${n}.jpg`);
+
+// One entry per picture. Each picture shows ITS OWN event on the back.
+// Dates, times and venues marked "edit" are placeholders: replace them.
 const SLIDES = [
-  { src: IMAGES[0], title: "The vows", line: "Seven steps, one promise" },
-  { src: IMAGES[1], title: "Together", line: "Every garland a little brighter" },
-  { src: IMAGES[2], title: "Where it began", line: "A lotus, a flute, a quiet friendship" },
-  { src: IMAGES[3], title: "Haldi", line: "Turmeric, laughter and blessings" },
-  { src: IMAGES[4], title: "The bride", line: "Radiant and ready" },
+  {
+    src: IMAGES[0], title: "Wedding", line: "13th March 2027, mandua courtyard",
+    event: {
+      name: "Wedding",
+      date: "Saturday, 13 March 2027",
+      time: "5:00 PM",
+      place: "Mandua Courtyard",
+      address: "12 Palace Road, Your City, 000000", // edit
+      mapsQuery: "Mandua Courtyard, Your City",     // edit
+    },
+  },
+  {
+    src: IMAGES[1], title: "Reception", line: "15th March 2027, red rose palace",
+    event: {
+      name: "Reception",
+      date: "Monday, 15 March 2027",
+      time: "8:00 PM",                              // edit
+      place: "Red Rose Palace",
+      address: "34 Garden Lane, Your City, 000000", // edit
+      mapsQuery: "Red Rose Palace, Your City",      // edit
+    },
+  },
+  {
+    src: IMAGES[2], title: "Where it began", line: "A lotus, a flute, a quiet friendship",
+    event: {
+      name: "Engagement",                           // edit (placeholder event)
+      date: "Thursday, 11 March 2027",              // edit
+      time: "6:00 PM",                              // edit
+      place: "Lotus Pavilion",                      // edit
+      address: "8 Lake Road, Your City, 000000",    // edit
+      mapsQuery: "Lotus Pavilion, Your City",       // edit
+    },
+  },
+  {
+    src: IMAGES[3], title: "Mehandi", line: "Beauty, laughter and blessings",
+    event: {
+      name: "Mehandi",
+      date: "Friday, 12 March 2027",                // edit
+      time: "4:00 PM",                              // edit
+      place: "Jasmine Hall",                        // edit
+      address: "5 Market Street, Your City, 000000",// edit
+      mapsQuery: "Jasmine Hall, Your City",         // edit
+    },
+  },
+  {
+    src: IMAGES[4], title: "Haldi", line: "Turmeric, Radiant and ready",
+    event: {
+      name: "Haldi",
+      date: "Saturday, 13 March 2027",              // edit
+      time: "10:00 AM",                             // edit
+      place: "Mandua Courtyard",                    // edit
+      address: "12 Palace Road, Your City, 000000", // edit
+      mapsQuery: "Mandua Courtyard, Your City",     // edit
+    },
+  },
 ];
 const TOTAL = SLIDES.length + 2; // first page + picture pages + closing page
+const dirUrl = (q) =>
+  "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q);
 // -----------------------------
 
 function Petals() {
@@ -38,10 +77,9 @@ function Petals() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const phone = window.innerWidth < 600;
     const cols = ["#e8567a", "#f48fb1", "#c2185b", "#ffc1d6", "#f06292"];
-    // Phone: a handful of tiny petals. Larger screens: a few more.
     const COUNT = reduce ? 3 : phone ? 7 : 22;
-    const MIN = phone ? 3 : 5;      // smallest petal size
-    const RANGE = phone ? 3 : 5;    // extra random size
+    const MIN = phone ? 3 : 5;
+    const RANGE = phone ? 3 : 5;
     let w = 0, h = 0, raf = 0;
     const make = (init) => ({
       x: Math.random() * window.innerWidth,
@@ -98,65 +136,75 @@ function Petals() {
   return <canvas ref={ref} className="petals" aria-hidden="true" />;
 }
 
-function Details({ onFlip }) {
-  const dir = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(EVENT.mapsQuery);
-  const view = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(EVENT.mapsQuery);
+// Back of a picture: only name, date, time, place and directions for that event
+function Details({ ev, onFlip }) {
   return (
     <div className="details">
       <div className="frame" />
-      <p className="small">Event details</p>
-      <h2 className="names small-names">
-        {COUPLE.a} &amp; {COUPLE.b}
-      </h2>
-      <p className="date">{EVENT.date}</p>
-      <ul className="sched">
-        {EVENT.schedule.map((e) => (
-          <li key={e.name}>
-            <b>{e.time}</b>
-            <span>{e.name}</span>
-          </li>
-        ))}
-      </ul>
+      <h2 className="names small-names">{ev.name}</h2>
+      <p className="date">{ev.date}</p>
+      <p className="date">{ev.time}</p>
       <div className="venue">
-        <h3>{EVENT.venue}</h3>
-        <p>{EVENT.address}</p>
+        <h3>{ev.place}</h3>
+        <p>{ev.address}</p>
         <div className="btns">
-          <a className="btn solid" href={dir} target="_blank" rel="noopener noreferrer">Get directions</a>
-          <a className="btn" href={view} target="_blank" rel="noopener noreferrer">View on map</a>
+          <a className="btn solid" href={dirUrl(ev.mapsQuery)} target="_blank" rel="noopener noreferrer">
+            Get directions
+          </a>
         </div>
       </div>
-      <ul className="notes">
-        {EVENT.notes.map((n) => (
-          <li key={n}>{n}</li>
-        ))}
-      </ul>
-      <button className="btn solid backbtn" onClick={onFlip}>Back to picture</button>
+      <button className="btn backbtn" onClick={onFlip}>Back to picture</button>
     </div>
   );
 }
 
-// A page that flips: front = children, back = event details
-function FlipSlide({ flipped, className, onFlip, children }) {
+// Back of the closing page: every event in short form
+function AllEvents({ onFlip }) {
+  return (
+    <div className="details">
+      <div className="frame" />
+      <h2 className="names small-names">
+        {COUPLE.a} &amp; {COUPLE.b}
+      </h2>
+      <ul className="sched">
+        {SLIDES.map((s) => (
+          <li key={s.event.name}>
+            <b>{s.event.name}</b>
+            <span>
+              {s.event.date}, {s.event.time}
+              <br />
+              {s.event.place}{" "}
+              <a href={dirUrl(s.event.mapsQuery)} target="_blank" rel="noopener noreferrer">
+                Directions
+              </a>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <button className="btn backbtn" onClick={onFlip}>Back</button>
+    </div>
+  );
+}
+
+// A page that flips: front = children, back = details
+function FlipSlide({ flipped, className, back, children }) {
   return (
     <section className={"slide " + className}>
       <div className={"sflip" + (flipped ? " flipped" : "")}>
         <div className="sface sfront">{children}</div>
-        <div className="sface sback">
-          <Details onFlip={onFlip} />
-        </div>
+        <div className="sface sback">{back}</div>
       </div>
     </section>
   );
 }
 
 function Invite() {
-  const [active, setActive] = useState(0); // page currently in view
-  const [flips, setFlips] = useState({}); // page index -> flipped?
-  const [seen, setSeen] = useState({}); // pages that already auto-flipped or were flipped by hand
+  const [active, setActive] = useState(0);
+  const [flips, setFlips] = useState({});
+  const [seen, setSeen] = useState({});
   const [left, setLeft] = useState(FLIP_SECONDS);
   const [prog, setProg] = useState(0);
 
-  // first page (0) never flips; other pages auto-flip once
   const pending = active > 0 && !seen[active];
 
   useEffect(() => {
@@ -194,9 +242,9 @@ function Invite() {
     <div className="flip">
       <div className="scroller" onScroll={onScroll}>
         <div className="track">
-{Array.from({ length: TOTAL }, (_, i) => (
-    <div key={i} className="snap" style={{ top: `${i * 100}svh` }} aria-hidden="true" />
-  ))}
+          {Array.from({ length: TOTAL }, (_, i) => (
+            <div key={i} className="snap" style={{ top: `${i * 100}svh` }} aria-hidden="true" />
+          ))}
 
           {/* Page 1: never flips */}
           <section className="slide hero">
@@ -207,16 +255,21 @@ function Invite() {
               <span className="amp">&amp;</span>
               {COUPLE.b}
             </h1>
-            <p className="small">{EVENT.date}</p>
+            <p className="small">13th to 15th March 2027</p>
             <div className="cue" aria-hidden="true">
               <span>Scroll</span>
               <i />
             </div>
           </section>
 
-          {/* Pages 2 to 6: pictures, each flips */}
+          {/* Pages 2 to 6: pictures, each with its own event on the back */}
           {SLIDES.map((s, i) => (
-            <FlipSlide key={i} className="pic" flipped={!!flips[i + 1]} onFlip={() => flipPage(i + 1)}>
+            <FlipSlide
+              key={i}
+              className="pic"
+              flipped={!!flips[i + 1]}
+              back={<Details ev={s.event} onFlip={() => flipPage(i + 1)} />}
+            >
               <img className="bg" src={s.src} alt="" />
               <img className="fg" src={s.src} alt={s.title} />
               <div className="cap">
@@ -226,8 +279,12 @@ function Invite() {
             </FlipSlide>
           ))}
 
-          {/* Last page: also flips */}
-          <FlipSlide className="end" flipped={!!flips[TOTAL - 1]} onFlip={() => flipPage(TOTAL - 1)}>
+          {/* Last page: back lists all events */}
+          <FlipSlide
+            className="end"
+            flipped={!!flips[TOTAL - 1]}
+            back={<AllEvents onFlip={() => flipPage(TOTAL - 1)} />}
+          >
             <div className="frame" />
             <h2 className="names small-names">
               {COUPLE.a} &amp; {COUPLE.b}
