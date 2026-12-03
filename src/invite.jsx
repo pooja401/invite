@@ -194,6 +194,10 @@ function Invite() {
     <div className="flip">
       <div className="scroller" onScroll={onScroll}>
         <div className="track">
+{Array.from({ length: TOTAL }, (_, i) => (
+    <div key={i} className="snap" style={{ top: `${i * 100}svh` }} aria-hidden="true" />
+  ))}
+
           {/* Page 1: never flips */}
           <section className="slide hero">
             <div className="frame" />
