@@ -31,6 +31,13 @@ button,a{font-family:inherit}
 .sflip:not(.flipped) .sback{visibility:hidden}
 .sflip.flipped .sfront{visibility:hidden}
 
+/* text fades in over 3 seconds when its page (or side) comes into view */
+.tx{opacity:0}
+.hero.on .tx,
+.on .sflip:not(.flipped) .sfront .tx,
+.on .sflip.flipped .sback .tx{animation:fadeIn 3s ease forwards}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
 .frame{position:absolute;inset:max(14px,env(safe-area-inset-top,0px)) 14px 14px;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:6px;opacity:.7;pointer-events:none}
 .small{font-size:clamp(18px,3.6vw,24px);letter-spacing:.04em;color:var(--muted);margin:.6em 0;max-width:30ch;line-height:1.4}
 .names{font-family:"Pinyon Script","Snell Roundhand",cursive;font-weight:400;font-size:clamp(64px,19vw,150px);line-height:1;margin:.1em 0;color:var(--gold);display:flex;flex-direction:column;align-items:center}
@@ -49,16 +56,23 @@ button,a{font-family:inherit}
 .rail{position:fixed;right:10px;top:22%;bottom:22%;width:3px;background:rgba(255,255,255,.28);border-radius:2px;pointer-events:none;z-index:6}
 .rail i{display:block;width:100%;background:var(--gold);border-radius:2px}
 
+/* petals and fireworks canvas */
 .petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 
-/* floating flip button */
+/* floating flip button (bottom right) */
 .flipbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:10;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:var(--bg2);color:var(--gold);cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.45)}
 .flipbtn svg{position:absolute;inset:0}
 .flipbtn span{position:relative;font-size:15px;font-weight:600}
-.flipbtn:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.flipbtn:focus-visible,.btn:focus-visible,.musicbtn:focus-visible,.langbtn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .ring-bg{fill:none;stroke:rgba(224,187,98,.25);stroke-width:3}
 .ring{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
 .hint{position:fixed;right:84px;bottom:max(32px,calc(14px + env(safe-area-inset-bottom,0px)));z-index:10;font-size:16px;color:var(--ink);background:rgba(42,7,16,.75);padding:4px 10px;border-radius:12px}
+
+/* mute / unmute button (bottom left) */
+.musicbtn{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:10;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--bg2);color:var(--gold);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+
+/* language button (top right) */
+.langbtn{position:fixed;top:max(26px,calc(12px + env(safe-area-inset-top,0px)));right:max(26px,env(safe-area-inset-right,0px));z-index:10;padding:6px 16px;border:1px solid var(--gold);border-radius:999px;background:var(--bg2);color:var(--gold);font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 
 /* details side */
 .details{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(48px + env(safe-area-inset-top,0px)) 28px calc(110px + env(safe-area-inset-bottom,0px))}
@@ -69,6 +83,7 @@ button,a{font-family:inherit}
 .sched,.notes{list-style:none;margin:0;padding:0;max-width:34ch;width:100%}
 .sched li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(74,13,28,.25);font-size:20px}
 .sched b{font-weight:600}
+.sched a{color:var(--paper-ink);font-weight:600}
 .venue{margin:28px 0 20px}
 .venue h3{font-size:30px;margin:0;font-weight:600}
 .venue p{margin:.3em 0 1em;font-size:20px;max-width:28ch}
@@ -79,4 +94,23 @@ button.btn{background:transparent;cursor:pointer;font-family:inherit}
 .backbtn{margin-top:26px}
 .notes li{font-size:18px;font-style:italic;margin:6px 0;color:#6a2a38}
 
-@media (prefers-reduced-motion:reduce){.sflip{transition-duration:.01s}.cue i{animation:none}}
+/* Telugu: its own font, a little smaller, with taller lines so marks aren't clipped */
+.te,.te .small,.te .cap p,.te .btn,.te .sched li{font-family:"Noto Serif Telugu","Nirmala UI","Gautami",serif;font-style:normal}
+.te .names,.te .cap h2,.te .venue h3{font-family:"Noto Serif Telugu","Nirmala UI","Gautami",serif;font-weight:600;letter-spacing:0}
+.te .names{font-size:clamp(38px,11vw,88px);line-height:1.4}
+.te .small-names{font-size:clamp(30px,8vw,56px)}
+.te .cap h2{font-size:clamp(26px,7vw,42px);line-height:1.4}
+.te .small{font-size:clamp(16px,3.4vw,22px);line-height:1.8;max-width:34ch}
+.te .cap p{font-size:clamp(16px,3.2vw,20px);line-height:1.7}
+.te .date{font-size:clamp(20px,4.4vw,28px);line-height:1.6}
+.te .venue h3{font-size:26px;line-height:1.5}
+.te .venue p,.te .sched li{line-height:1.7}
+.te .btn{font-size:17px}
+.te .flipbtn span{font-size:11px}
+.te .cue{font-size:14px;letter-spacing:0}
+
+@media (prefers-reduced-motion:reduce){
+  .sflip{transition-duration:.01s}
+  .cue i{animation:none}
+  .tx{opacity:1!important;animation:none!important}
+}
