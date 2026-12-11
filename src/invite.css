@@ -487,10 +487,7 @@ button { font: inherit; -webkit-tap-highlight-color: transparent; }
 .event-body {
   position: relative;
   z-index: 1;
-  padding:
-    calc(84px + env(safe-area-inset-top))
-    var(--pad)
-    clamp(70px, 12vh, 130px);
+  padding: calc(20px + env(safe-area-inset-top)) var(--pad) 30px;
   background: linear-gradient(
     to bottom,
     rgba(20,14,16,.88) 0%,
@@ -717,7 +714,7 @@ a:focus-visible {
   .countdown div { padding: 14px 8px; }
   .deck-hint, .footer, .opening-bottom { flex-direction: column; align-items: center; text-align: center; }
   .courtyard-backdrop { width: 80vw; right: -30vw; opacity: .35; }
-  .event-body { padding-top: calc(72px + env(safe-area-inset-top)); }
+  .event-body {  padding-top: calc(20px + env(safe-area-inset-top)); }
   .event-body h3 { font-size: 42px; margin-top: 6px; }
   .event-line { font-size: 18px; margin-bottom: 14px; }
   .event-body dl { gap: 12px 16px; margin-bottom: 16px; }

@@ -49,18 +49,6 @@ const DAY_CONTACT = {
 // In date order. start = local start time with IST offset, hours = duration.
 const EVENTS = [
   {
-    img: IMG(3),
-    name: { en: "Engagement", te: "నిశ్చితార్థం" },
-    line: { en: "A little friendship, a lifetime of love", te: "చిన్న పరిచయం, జీవితాంతం నిలిచే ప్రేమ" },
-    date: { en: "Thursday, 11 March 2027", te: "గురువారం, 11 మార్చి 2027" },
-    time: { en: "6:00 PM", te: "సాయంత్రం 6:00" },
-    place: { en: "Lotus Pavilion", te: "లోటస్ పెవిలియన్" },
-    address: { en: "8 Lake Road, Your City, 000000", te: "8 లేక్ రోడ్, మీ నగరం, 000000" },
-    mapsQuery: "Lotus Pavilion, Hyderabad, Telangana",
-    start: "2027-03-11T18:00:00+05:30",
-    hours: 3,
-  },
-  {
     img: IMG(4),
     name: { en: "Mehendi", te: "మెహందీ" },
     line: { en: "Intricate designs and endless smiles", te: "అందమైన మెహందీ, అంతులేని చిరునవ్వులు" },
@@ -321,9 +309,6 @@ function EventCard({ ev, index }) {
         <img className="event-photo" src={ev.img} alt="" loading="lazy" draggable="false" />
       </div>
       <div className="event-body">
-        <span className="event-count">
-          {pad(index + 1)} / {pad(EVENTS.length)}
-        </span>
         <h3>{t(ev.name)}</h3>
         <p className="event-line">{t(ev.line)}</p>
         <dl>
@@ -435,14 +420,6 @@ export default function Invite() {
               <p className="eyebrow">{t(UI.openEyebrow)}</p>
               <Heading as="h1" parts={[UI.openH1a, UI.openH1b]} />
               <p className="opening-note"><Lines text={t(UI.openNote)} /></p>
-              <div className="entry-actions">
-                <button className="button solid" onClick={enter(true)}>
-                  {t(UI.openBtn)} <span aria-hidden="true">♫</span>
-                </button>
-                <a className="quiet-link" href="#welcome" onClick={enter(false)}>
-                  {t(UI.quiet)} <span aria-hidden="true">↗</span>
-                </a>
-              </div>
             </div>
             <div className="opening-bottom">
               <span>{t(UI.fromCity)}</span>
