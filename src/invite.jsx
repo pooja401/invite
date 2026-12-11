@@ -83,7 +83,6 @@ const EVENTS = [
     mapsQuery: "Mandua Courtyard, Hyderabad, Telangana",
     start: WEDDING_START,
     hours: 4,
-    fireworks: 7,
   },
   {
     img: IMG(2),
@@ -96,7 +95,6 @@ const EVENTS = [
     mapsQuery: "Red Rose Palace, Hyderabad, Telangana",
     start: "2027-03-15T20:00:00+05:30",
     hours: 3,
-    fireworks: 5,
   },
 ];
 
@@ -536,13 +534,11 @@ function Fireworks() {
     resize();
     window.addEventListener("resize", resize);
     window.addEventListener("pointerdown", onTap);
-    window.addEventListener("pointermove", onMove, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
       io.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointerdown", onTap);
-      window.removeEventListener("pointermove", onMove);
     };
   }, []);
 
@@ -707,8 +703,9 @@ export default function Invite() {
               <p className="opening-note"><Lines text={t(UI.openNote)} /></p>
             </div>
             <div className="opening-bottom">
-              <span>{t(UI.fromCity)}</span>
+              
               <a href="#welcome">{t(UI.unfold)} <span aria-hidden="true">↓</span></a>
+              <span>{t(UI.fromCity)}</span>
             </div>
           </section>
 
@@ -775,7 +772,7 @@ export default function Invite() {
           </section>
 
           {/* RSVP */}
-          <section id="rsvp" className="rsvp section" data-fireworks="3">
+          <section id="rsvp" className="rsvp section" >
             <p className="eyebrow">{t(UI.rsvpEyebrow)}</p>
             <Heading parts={UI.rsvpH} />
             <p className="rsvp-body"><Lines text={t(UI.rsvpBody)} /></p>
