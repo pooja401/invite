@@ -425,9 +425,12 @@ export default function Invite() {
         <main>
           {/* Opening */}
           <section id="opening" className="opening section">
-            <div className="courtyard-backdrop" aria-hidden="true" />
-            <div className="hero-grain" aria-hidden="true" />
-            <Petals />
+
+  <div className="opening-image" />
+
+  <div className="opening-overlay" />
+
+  <Petals />
             <div className="opening-copy">
               <p className="eyebrow">{t(UI.openEyebrow)}</p>
               <Heading as="h1" parts={[UI.openH1a, UI.openH1b]} />

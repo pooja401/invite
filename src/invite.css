@@ -329,12 +329,15 @@ button { font: inherit; -webkit-tap-highlight-color: transparent; }
 
 .couple-frame { position: relative; }
 
-.couple-frame img,
-.couple-frame .arch {
+.couple-frame img {
   width: 100%;
   aspect-ratio: 3 / 4;
-  border-radius: 999px 999px 0 0;
+  border-radius: 0;
   object-fit: cover;
+}
+
+.couple-frame .arch {
+  display: none;
 }
 
 .couple-frame .arch {
@@ -729,4 +732,67 @@ a:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
+}
+/* Full-screen opening image */
+.opening {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: white;
+  background: #241b19;
+}
+
+/* Background image */
+.opening-image {
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/opening.jpg");
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+/* Dark overlay to make text readable */
+.opening-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.25),
+    rgba(0,0,0,0.50),
+    rgba(0,0,0,0.65)
+  );
+  z-index: 1;
+}
+
+/* Text on top of image */
+.opening-copy {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 760px;
+}
+
+.opening .display span {
+  color: white;
+}
+
+.opening .display em {
+  color: #f4d6ad;
+}
+
+.opening-note {
+  color: white;
+}
+
+.opening-bottom {
+  z-index: 3;
+  color: white;
+}
+
+.opening-bottom a {
+  color: white;
 }
