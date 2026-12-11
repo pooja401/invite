@@ -73,7 +73,7 @@ const EVENTS = [
     hours: 3,
   },
   {
-    img: IMG(1),
+    img: IMG(6),
     name: { en: "Wedding", te: "వివాహం" },
     line: { en: "Two hearts, one beautiful beginning", te: "రెండు మనసులు, ఒక అందమైన ఆరంభం" },
     date: { en: "Saturday, 13 March 2027", te: "శనివారం, 13 మార్చి 2027" },
