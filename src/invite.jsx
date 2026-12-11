@@ -788,7 +788,7 @@ export default function Invite() {
           </section>
 
           {/* Closing */}
-          <section id="closing" className="closing section" data-fireworks="8">
+          <section id="closing" className="closing section" data-fireworks="3">
             <div className="night-stars" aria-hidden="true">
               {STARS.map((s, i) => <i key={i} style={s} />)}
             </div>
