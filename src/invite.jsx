@@ -63,7 +63,7 @@ const EVENTS = [
   {
     img: IMG(5),
     name: { en: "Haldi", te: "హల్దీ" },
-    line: { en: "Sunshine, turmeric and happy beginnings", te: "పసుపు పరిమళం, ఆనందం, శుభారంభం" },
+    line: { en: "Sunshine, turmeric and happy beginnings.", te: "పసుపు పరిమళం, ఆనందం, శుభారంభం" },
     date: { en: "Saturday, 13 March 2027", te: "శనివారం, 13 మార్చి 2027" },
     time: { en: "10:00 AM", te: "ఉదయం 10:00" },
     place: { en: "Mandua Courtyard", te: "మండువా ప్రాంగణం" },
