@@ -771,21 +771,16 @@ export default function Invite() {
             </div>
           </section>
 
-          {/* RSVP */}
-          <section id="rsvp" className="rsvp section" >
-            <p className="eyebrow">{t(UI.rsvpEyebrow)}</p>
-            <Heading parts={UI.rsvpH} />
-            <p className="rsvp-body"><Lines text={t(UI.rsvpBody)} /></p>
-            <a className="button ivory" href={rsvpHref} target="_blank" rel="noopener noreferrer">
-              {t(UI.rsvpBtn)} <span aria-hidden="true">↗</span>
-            </a>
-            <p className="rsvp-helper">{t(UI.rsvpHelp)}</p>
-            <div className="rsvp-contact">
-              <span>{t(UI.dayContact)}</span>
-              <p>{t(DAY_CONTACT)}</p>
-            </div>
-            <div className="rsvp-bloom" aria-hidden="true" />
-          </section>
+<section id="rsvp" className="rsvp section">
+    <div className="rsvp-content">
+    <p className="eyebrow">{t(UI.rsvpEyebrow)}</p>
+    <Heading parts={UI.rsvpH} />
+  </div>
+  <img src={IMG(8)} alt="" aria-hidden="true" className="rsvp-fill" />
+  <img src={IMG(8)} alt="The couple" className="rsvp-bg" />
+
+
+</section>
 
           {/* Closing */}
           <section id="closing" className="closing section" data-fireworks="3">

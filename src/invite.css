@@ -986,3 +986,48 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .diya, .diya-flame, .diya-glow { animation: none; }
 }
+
+#rsvp.rsvp {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  padding: 0;
+  overflow: hidden;
+  background: var(--night);
+}
+
+/* blurred copy fills the empty space */
+#rsvp .rsvp-fill {
+  position: absolute;
+  inset: -30px;
+  width: calc(100% + 60px);
+  height: calc(100% + 60px);
+  max-width: none;
+  object-fit: cover;
+  filter: blur(26px) brightness(.5);
+}
+
+/* real photo, shown in full */
+#rsvp .rsvp-bg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* text over the bottom of the photo */
+/* text over the top of the photo */
+#rsvp .rsvp-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 1;
+  padding: calc(5rem + env(safe-area-inset-top)) 1.5rem 5rem;
+  text-align: center;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .8), transparent);
+}
+
+#rsvp .rsvp-content * {
+  color: #121111;
+}
