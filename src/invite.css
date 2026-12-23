@@ -1016,16 +1016,15 @@ a:focus-visible {
 }
 
 /* text over the bottom of the photo */
-/* text over the top of the photo */
 #rsvp .rsvp-content {
   position: absolute;
   left: 0;
   right: 0;
-  top: 0;
+  bottom: 0;
   z-index: 1;
-  padding: calc(5rem + env(safe-area-inset-top)) 1.5rem 5rem;
+  padding: 5rem 1.5rem calc(5rem + env(safe-area-inset-bottom));
   text-align: center;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, .8), transparent);
+  background: linear-gradient(to top, rgba(0, 0, 0, .8), transparent);
 }
 
 #rsvp .rsvp-content * {
